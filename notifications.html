@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications — LocalLogic</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="logo" href="buyer-home.html">LocalLogic</a>
+  <div class="nav-links">
+    <a href="buyer-home.html">Explore</a>
+    <a href="wishlist.html">Wishlist</a>
+    <a href="orders.html">Orders</a>
+    <a href="notifications.html" style="color:var(--accent);">🔔 Notifications</a>
+  </div>
+  <div class="nav-links">
+    <img src="https://ui-avatars.com/api/?name=Aryan+Sharma&background=00537A&color=fff&size=50" class="profile-icon" onclick="openMyBuyerProfile()">
+  </div>
+</nav>
+
+<div class="page-header" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+  <div>
+    <h1>Notifications 🔔</h1>
+    <p>Stay updated with your orders and sellers</p>
+  </div>
+  <button class="btn btn-sm btn-outline" onclick="markAllRead()">Mark All as Read</button>
+</div>
+
+<section style="padding:10px 60px 60px;">
+  <div style="display:flex;flex-direction:column;gap:14px;max-width:800px;">
+
+    <div class="notif-item unread">
+      <div class="notif-icon">🎉</div>
+      <div class="notif-info">
+        <h4>Order Confirmed!</h4>
+        <p>UrbanCraft has confirmed your order for Handmade Lamp. Expected delivery in 2 days.</p>
+      </div>
+      <span class="notif-time">2m ago</span>
+    </div>
+
+    <div class="notif-item unread">
+      <div class="notif-icon">🏪</div>
+      <div class="notif-info">
+        <h4>New product from SneakerHub</h4>
+        <p>SneakerHub, a seller you follow, just listed a new product — "Air Max Limited Edition".</p>
+      </div>
+      <span class="notif-time">1h ago</span>
+    </div>
+
+    <div class="notif-item unread">
+      <div class="notif-icon">✨</div>
+      <div class="notif-info">
+        <h4>AI Recommendation for you</h4>
+        <p>Based on your interests, we found 3 new products from nearby sellers you might love.</p>
+      </div>
+      <span class="notif-time">3h ago</span>
+    </div>
+
+    <div class="notif-item">
+      <div class="notif-icon">📦</div>
+      <div class="notif-info">
+        <h4>Order Delivered</h4>
+        <p>Your order for Wireless Headphones from AudioNest has been marked as delivered.</p>
+      </div>
+      <span class="notif-time">2d ago</span>
+    </div>
+
+    <div class="notif-item">
+      <div class="notif-icon">💰</div>
+      <div class="notif-info">
+        <h4>Price Drop Alert!</h4>
+        <p>Smart Watch by TimeCraft is now ₹5,499 — down from ₹5,999. You saved it to wishlist!</p>
+      </div>
+      <span class="notif-time">3d ago</span>
+    </div>
+
+    <div class="notif-item">
+      <div class="notif-icon">⭐</div>
+      <div class="notif-info">
+        <h4>Rate your purchase</h4>
+        <p>How was your experience with AudioNest? Leave a review for your Wireless Headphones.</p>
+      </div>
+      <span class="notif-time">5d ago</span>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <h2 style="font-size:28px;font-weight:800;">LocalLogic</h2>
+  <p>Stay connected with local commerce</p>
+</footer>
+
+<div id="toast"></div>
+<script src="js/app.js"></script>
+<script src="js/data.js"></script>
+</body>
+</html>

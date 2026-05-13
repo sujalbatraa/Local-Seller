@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload Product — LocalLogic</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a class="logo" href="seller-home.html">LocalLogic</a>
+  <div class="nav-links">
+    <a href="seller-home.html">Dashboard</a>
+    <a href="my-seller-profile.html">My Profile</a>
+    <a href="analytics.html">Analytics</a>
+    <a href="notifications.html">🔔</a>
+  </div>
+  <div class="nav-links">
+    <img src="https://ui-avatars.com/api/?name=Urban+Craft&background=F5A201&color=fff&size=50"
+         class="profile-icon" onclick="openMySellerProfile()">
+  </div>
+</nav>
+
+<!-- UPLOAD SECTION -->
+<section class="upload-section">
+  <div class="upload-card">
+
+    <h1 style="font-size:36px;color:var(--primary);font-weight:800;">Upload New Product 📦</h1>
+    <p style="color:#4A7FA7;margin-top:10px;line-height:1.7;">
+      Add your product details and reach nearby buyers instantly.
+    </p>
+
+    <!-- IMAGE PREVIEW -->
+    <div class="upload-preview" id="uploadPreviewBox" onclick="document.getElementById('productImageInput').click()"
+         style="cursor:pointer;position:relative;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/No-Image-Placeholder.svg/1200px-No-Image-Placeholder.svg.png"
+           id="productPreview" alt="Click to upload image"
+           style="width:100%;height:100%;object-fit:contain;padding:30px;opacity:0.4;">
+      <div id="uploadHint" style="position:absolute;bottom:18px;left:50%;transform:translateX(-50%);
+           background:var(--accent);color:white;padding:8px 22px;border-radius:50px;font-size:13px;font-weight:700;">
+        📷 Click to Upload Image
+      </div>
+    </div>
+    <input type="file" id="productImageInput" accept="image/*"
+           onchange="previewProduct(event)" style="display:none;">
+
+    <!-- FORM -->
+    <form onsubmit="return false;" style="margin-top:35px;">
+
+      <!-- ROW 1 -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <input type="text" id="productName" placeholder="Product Name *" required>
+        <input type="number" id="productPrice" placeholder="Price ₹ *" min="1" required>
+      </div>
+
+      <!-- ROW 2 -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <select id="productCategory">
+          <option value="">Select Category *</option>
+          <option value="fashion">👟 Fashion &amp; Clothing</option>
+          <option value="electronics">🎧 Electronics</option>
+          <option value="home">🏠 Home &amp; Decor</option>
+          <option value="handmade">🎨 Handmade / Crafts</option>
+          <option value="food">🍱 Food &amp; Beverages</option>
+          <option value="books">📚 Books &amp; Stationery</option>
+          <option value="sports">🏋️ Sports &amp; Fitness</option>
+          <option value="other">📦 Other</option>
+        </select>
+        <input type="number" id="productStock" placeholder="Stock Quantity *" min="1" required>
+      </div>
+
+      <!-- ROW 3 -->
+      <input type="text" id="productLocation" placeholder="Shop / Pickup Location *" required>
+
+      <!-- DESCRIPTION -->
+      <textarea id="productDescription" placeholder="Write a detailed product description (features, material, usage)..." rows="5" required></textarea>
+
+      <!-- TAGS -->
+      <input type="text" id="productTags" placeholder="Tags (comma separated) — e.g. lamp, decor, handmade">
+
+      <!-- DELIVERY -->
+      <div style="background:rgba(168,232,249,0.18);border-radius:18px;padding:22px;margin-bottom:18px;border:1px solid rgba(0,83,122,0.1);">
+        <h3 style="color:var(--primary);font-size:16px;margin-bottom:16px;">🚚 Delivery Options</h3>
+        <div style="display:flex;gap:24px;flex-wrap:wrap;">
+          <label style="display:flex;align-items:center;gap:10px;cursor:pointer;color:var(--primary);font-weight:500;">
+            <input type="checkbox" id="deliveryLocal" checked style="width:18px;height:18px;margin-bottom:0;">
+            Local Delivery (within 5km)
+          </label>
+          <label style="display:flex;align-items:center;gap:10px;cursor:pointer;color:var(--primary);font-weight:500;">
+            <input type="checkbox" id="deliveryCOD" style="width:18px;height:18px;margin-bottom:0;">
+            Cash on Delivery
+          </label>
+          <label style="display:flex;align-items:center;gap:10px;cursor:pointer;color:var(--primary);font-weight:500;">
+            <input type="checkbox" id="deliveryPickup" style="width:18px;height:18px;margin-bottom:0;">
+            Store Pickup
+          </label>
+        </div>
+      </div>
+
+      <!-- BUTTONS -->
+      <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;">
+        <button type="button" class="btn" onclick="uploadProduct()" style="flex:1;padding:18px;font-size:16px;">
+          🚀 Upload Product
+        </button>
+        <button type="reset" class="btn btn-outline" onclick="resetUploadForm()">
+          Cancel
+        </button>
+      </div>
+
+    </form>
+  </div>
+</section>
+
+<!-- TIPS SECTION -->
+<section style="padding:60px;">
+  <div class="section-title">
+    <h1>📈 Product Upload Tips</h1>
+    <p>Improve visibility and increase trust</p>
+  </div>
+  <div class="product-grid">
+    <div class="card">
+      <div style="font-size:38px;margin-bottom:16px;">📸</div>
+      <h2 style="color:var(--primary);">High Quality Images</h2>
+      <p style="margin-top:12px;color:#4A7FA7;line-height:1.8;">
+        Use bright, clear photos from multiple angles. Good lighting dramatically increases buyer trust and conversion.
+      </p>
+    </div>
+    <div class="card">
+      <div style="font-size:38px;margin-bottom:16px;">✍️</div>
+      <h2 style="color:var(--primary);">Detailed Description</h2>
+      <p style="margin-top:12px;color:#4A7FA7;line-height:1.8;">
+        Mention material, size, features, and usage. Buyers who read detailed descriptions are 3× more likely to purchase.
+      </p>
+    </div>
+    <div class="card">
+      <div style="font-size:38px;margin-bottom:16px;">📍</div>
+      <h2 style="color:var(--primary);">Correct Location</h2>
+      <p style="margin-top:12px;color:#4A7FA7;line-height:1.8;">
+        Set the exact pickup/shop location so nearby buyers can find your product faster in local search.
+      </p>
+    </div>
+    <div class="card">
+      <div style="font-size:38px;margin-bottom:16px;">🏷️</div>
+      <h2 style="color:var(--primary);">Use Relevant Tags</h2>
+      <p style="margin-top:12px;color:#4A7FA7;line-height:1.8;">
+        Add searchable tags like material, brand, or use-case so buyers can discover your product in searches.
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <h2 style="font-size:28px;font-weight:800;">LocalLogic</h2>
+  <p>Upload products and grow locally</p>
+  <div class="footer-links">
+    <a href="seller-home.html">Dashboard</a>
+    <a href="my-seller-profile.html">My Profile</a>
+    <a href="analytics.html">Analytics</a>
+  </div>
+</footer>
+
+<div id="toast"></div>
+<script src="js/app.js"></script>
+<script src="js/data.js"></script>
+<script>
+  // Override the global uploadProduct with a richer version for this page
+  function uploadProduct(){
+    const name     = document.getElementById('productName').value.trim();
+    const price    = document.getElementById('productPrice').value.trim();
+    const category = document.getElementById('productCategory').value;
+    const stock    = document.getElementById('productStock').value.trim();
+    const location = document.getElementById('productLocation').value.trim();
+    const desc     = document.getElementById('productDescription').value.trim();
+
+    if(!name)     { showToast('Please enter a product name', 'error'); return; }
+    if(!price)    { showToast('Please enter a price', 'error'); return; }
+    if(!category) { showToast('Please select a category', 'error'); return; }
+    if(!stock)    { showToast('Please enter stock quantity', 'error'); return; }
+    if(!location) { showToast('Please enter shop/pickup location', 'error'); return; }
+    if(!desc)     { showToast('Please add a product description', 'error'); return; }
+
+    // Delivery options
+    const delivery = [];
+    if(document.getElementById('deliveryLocal').checked)  delivery.push('local');
+    if(document.getElementById('deliveryCOD').checked)    delivery.push('cod');
+    if(document.getElementById('deliveryPickup').checked) delivery.push('pickup');
+
+    const tags = document.getElementById('productTags').value
+                   .split(',').map(t => t.trim()).filter(Boolean);
+
+    // Save to localStorage (will be replaced with Firebase later)
+    const products = getStore('ll_my_products', []);
+    products.unshift({
+      id:          'PRD' + Date.now(),
+      name,
+      price:       parseInt(price),
+      category,
+      stock:       parseInt(stock),
+      location,
+      description: desc,
+      tags,
+      delivery,
+      likes:       0,
+      views:       0,
+      date:        new Date().toLocaleDateString('en-IN')
+    });
+    setStore('ll_my_products', products);
+
+    showToast('Product uploaded successfully! 🚀', 'success', 3500);
+    setTimeout(() => window.location.href = 'my-seller-profile.html', 2000);
+  }
+
+  function resetUploadForm(){
+    document.getElementById('productPreview').src =
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/No-Image-Placeholder.svg/1200px-No-Image-Placeholder.svg.png';
+    document.getElementById('productPreview').style.opacity = '0.4';
+    document.getElementById('productPreview').style.padding = '30px';
+    document.getElementById('uploadHint').style.display = 'block';
+  }
+
+  // Override previewProduct to also update UI hints
+  function previewProduct(event){
+    const file = event.target.files[0];
+    if(!file) return;
+    const img = document.getElementById('productPreview');
+    img.src = URL.createObjectURL(file);
+    img.style.opacity = '1';
+    img.style.padding = '0';
+    document.getElementById('uploadHint').style.display = 'none';
+  }
+</script>
+</body>
+</html>

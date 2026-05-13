@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Wishlist — LocalLogic</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="logo" href="buyer-home.html">LocalLogic</a>
+  <div class="nav-links">
+    <a href="buyer-home.html">Explore</a>
+    <a href="wishlist.html" style="color:var(--accent);">Wishlist</a>
+    <a href="orders.html">Orders</a>
+    <a href="notifications.html">🔔</a>
+  </div>
+  <div class="nav-links">
+    <img src="https://ui-avatars.com/api/?name=Aryan+Sharma&background=00537A&color=fff&size=50" class="profile-icon" onclick="openMyBuyerProfile()">
+  </div>
+</nav>
+
+<div class="page-header">
+  <h1>My Wishlist ❤️</h1>
+  <p>Products you've saved for later</p>
+</div>
+
+<section style="padding:20px 60px 60px;">
+  <!-- Saved products (demo) -->
+  <div class="product-grid" id="wishlistGrid">
+    <div class="product-card" data-id="p1">
+      <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4" class="product-image">
+      <div class="product-content">
+        <div class="seller-info" onclick="openSellerProfile()">
+          <img src="https://ui-avatars.com/api/?name=Urban+Craft&background=00537A&color=fff&size=50">
+          <div><h4 style="color:var(--primary);">UrbanCraft ✔</h4><p style="color:#4A7FA7;font-size:13px;">📍 2.1 km away</p></div>
+        </div>
+        <h3 style="margin-top:16px;">Handmade Lamp</h3>
+        <p class="price">₹1,499</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-sm saved" onclick="toggleSave(this)">💙 Saved</button>
+          <button class="btn btn-sm" onclick="openProduct()">Buy Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card" data-id="p3">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff" class="product-image">
+      <div class="product-content">
+        <div class="seller-info" onclick="openSellerProfile()">
+          <img src="https://ui-avatars.com/api/?name=Sneaker+Hub&background=013C58&color=fff&size=50">
+          <div><h4 style="color:var(--primary);">SneakerHub ✔</h4><p style="color:#4A7FA7;font-size:13px;">📍 1.7 km away</p></div>
+        </div>
+        <h3 style="margin-top:16px;">Premium Sneakers</h3>
+        <p class="price">₹4,499</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-sm saved" onclick="toggleSave(this)">💙 Saved</button>
+          <button class="btn btn-sm" onclick="openProduct()">Buy Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <h2 style="font-size:28px;font-weight:800;">LocalLogic</h2>
+  <p>Your trusted local shopping experience</p>
+</footer>
+
+<div id="toast"></div>
+<script src="js/app.js"></script>
+<script src="js/data.js"></script>
+</body>
+</html>

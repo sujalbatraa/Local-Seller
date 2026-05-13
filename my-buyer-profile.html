@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile — LocalLogic</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="logo" href="buyer-home.html">LocalLogic</a>
+  <div class="nav-links">
+    <a href="buyer-home.html">Home</a>
+    <a href="wishlist.html">Wishlist</a>
+    <a href="orders.html">Orders</a>
+    <a href="notifications.html">🔔</a>
+  </div>
+  <div class="nav-links">
+    <img src="https://ui-avatars.com/api/?name=Aryan+Sharma&background=00537A&color=fff&size=50" class="profile-icon" id="navProfileIcon">
+  </div>
+</nav>
+
+<div class="profile-header"></div>
+
+<div class="profile-body">
+  <div class="profile-card">
+    <img src="https://ui-avatars.com/api/?name=Aryan+Sharma&background=00537A&color=fff&size=160" class="profile-dp" id="profilePreview">
+
+    <div style="margin-top:18px;">
+      <label style="font-size:13px;color:#4A7FA7;font-weight:600;cursor:pointer;">
+        📷 Change Photo
+        <input type="file" accept="image/*" onchange="previewProfile(event)" style="display:none;">
+      </label>
+    </div>
+
+    <h1 class="editable" data-field="name" style="margin-top:20px;font-size:40px;color:var(--primary);">Aryan Sharma</h1>
+    <p class="editable" data-field="location" style="color:#4A7FA7;margin-top:10px;font-size:17px;">📍 Bhopal, Madhya Pradesh</p>
+    <p class="editable" data-field="bio" style="max-width:680px;margin:auto;margin-top:22px;line-height:1.8;color:#4A7FA7;font-size:16px;">
+      Passionate about discovering trusted local products and supporting nearby creators.
+    </p>
+
+    <div class="badges">
+      <div class="badge verified">✔ Verified Buyer</div>
+      <div class="badge local">📍 Community Member</div>
+      <div class="badge trust">⭐ Trusted Customer</div>
+    </div>
+
+    <div style="display:flex;justify-content:center;gap:16px;margin-top:30px;flex-wrap:wrap;">
+      <button class="btn" onclick="enableEdit()">✏️ Edit Profile</button>
+      <button class="btn btn-outline" id="saveBtn" onclick="saveProfile()" style="display:none;">✓ Save Changes</button>
+      <button class="btn btn-outline" onclick="goOrders()">📦 My Orders</button>
+      <button class="btn btn-danger" onclick="logout()">Logout</button>
+    </div>
+
+    <div style="display:flex;justify-content:center;gap:50px;margin-top:42px;flex-wrap:wrap;">
+      <div style="text-align:center;">
+        <h1 style="font-size:42px;color:var(--primary);" id="statFollowing">58</h1>
+        <p style="color:#4A7FA7;">Following</p>
+      </div>
+      <div style="text-align:center;">
+        <h1 style="font-size:42px;color:var(--primary);" id="statSaved">0</h1>
+        <p style="color:#4A7FA7;">Saved Products</p>
+      </div>
+      <div style="text-align:center;">
+        <h1 style="font-size:42px;color:var(--primary);" id="statOrders">0</h1>
+        <p style="color:#4A7FA7;">Purchases</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SAVED PRODUCTS -->
+<section style="padding:60px;">
+  <div class="section-title">
+    <h1>My Saved Products ❤️</h1>
+    <p>Products you saved for later</p>
+  </div>
+  <div class="product-grid">
+    <div class="product-card" data-id="p1">
+      <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4" class="product-image">
+      <div class="product-content">
+        <div class="seller-info" onclick="openSellerProfile()">
+          <img src="https://ui-avatars.com/api/?name=Urban+Craft&background=00537A&color=fff&size=50">
+          <div><h4 style="color:var(--primary);">UrbanCraft ✔</h4><p style="color:#4A7FA7;font-size:13px;">📍 2.1 km away</p></div>
+        </div>
+        <h3 style="margin-top:16px;">Handmade Lamp</h3>
+        <p class="price">₹1,499</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-sm saved" onclick="toggleSave(this)">💙 Saved</button>
+          <button class="btn btn-sm" onclick="openProduct()">Buy</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card" data-id="p3">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff" class="product-image">
+      <div class="product-content">
+        <div class="seller-info" onclick="openSellerProfile()">
+          <img src="https://ui-avatars.com/api/?name=Sneaker+Hub&background=013C58&color=fff&size=50">
+          <div><h4 style="color:var(--primary);">SneakerHub ✔</h4><p style="color:#4A7FA7;font-size:13px;">📍 1.7 km away</p></div>
+        </div>
+        <h3 style="margin-top:16px;">Premium Sneakers</h3>
+        <p class="price">₹4,499</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-sm saved" onclick="toggleSave(this)">💙 Saved</button>
+          <button class="btn btn-sm" onclick="openProduct()">Buy</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <h2 style="font-size:28px;font-weight:800;">LocalLogic</h2>
+  <p>Your trusted local shopping experience</p>
+</footer>
+
+<div id="toast"></div>
+<script src="js/app.js"></script>
+<script src="js/data.js"></script>
+<script>
+// Override enableEdit to also show save button
+const _origEnable = enableEdit;
+function enableEdit(){
+  _origEnable();
+  document.getElementById('saveBtn').style.display = 'inline-flex';
+}
+
+// Load dynamic stats
+document.addEventListener('DOMContentLoaded', function(){
+  const wishlistCount = getStore('ll_wishlist', []).length;
+  const ordersCount = getStore('ll_orders', []).length;
+  const followingCount = getStore('ll_following', []).length;
+  document.getElementById('statSaved').textContent = wishlistCount || 2;
+  document.getElementById('statOrders').textContent = ordersCount || 0;
+  document.getElementById('statFollowing').textContent = followingCount || 58;
+});
+</script>
+</body>
+</html>

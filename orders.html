@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders — LocalLogic</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="logo" href="buyer-home.html">LocalLogic</a>
+  <div class="nav-links">
+    <a href="buyer-home.html">Explore</a>
+    <a href="wishlist.html">Wishlist</a>
+    <a href="orders.html" style="color:var(--accent);">Orders</a>
+    <a href="notifications.html">🔔</a>
+  </div>
+  <div class="nav-links">
+    <img src="https://ui-avatars.com/api/?name=Aryan+Sharma&background=00537A&color=fff&size=50" class="profile-icon" onclick="openMyBuyerProfile()">
+  </div>
+</nav>
+
+<div class="page-header">
+  <h1>My Orders 📦</h1>
+  <p>Track and manage your purchases</p>
+</div>
+
+<!-- FILTER TABS -->
+<div class="search-bar-wrap">
+  <button class="filter-chip active" onclick="filterOrders(this,'all')">All Orders</button>
+  <button class="filter-chip" onclick="filterOrders(this,'confirmed')">Confirmed</button>
+  <button class="filter-chip" onclick="filterOrders(this,'pending')">Pending</button>
+  <button class="filter-chip" onclick="filterOrders(this,'delivered')">Delivered</button>
+</div>
+
+<section style="padding:30px 60px 60px;">
+  <div id="ordersContainer" style="display:flex;flex-direction:column;gap:20px;max-width:900px;">
+
+    <!-- Demo orders (in production these come from localStorage / Firebase) -->
+    <div class="order-card" data-status="confirmed">
+      <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4" class="order-img">
+      <div class="order-info">
+        <h3>Handmade Lamp</h3>
+        <p class="order-meta">Seller: UrbanCraft ✔ &nbsp;|&nbsp; ₹1,499</p>
+        <p class="order-meta">Order ID: ORD2025001 &nbsp;|&nbsp; 10 May 2025</p>
+        <span class="status-badge status-confirmed">✔ Confirmed</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;flex-shrink:0;">
+        <button class="btn btn-sm" onclick="openProduct()">View Product</button>
+        <button class="btn btn-sm btn-outline" onclick="openSellerProfile()">Contact Seller</button>
+      </div>
+    </div>
+
+    <div class="order-card" data-status="delivered">
+      <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e" class="order-img">
+      <div class="order-info">
+        <h3>Wireless Headphones</h3>
+        <p class="order-meta">Seller: AudioNest ✔ &nbsp;|&nbsp; ₹2,999</p>
+        <p class="order-meta">Order ID: ORD2025002 &nbsp;|&nbsp; 5 May 2025</p>
+        <span class="status-badge status-delivered">✅ Delivered</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;flex-shrink:0;">
+        <button class="btn btn-sm" onclick="openProduct()">View Product</button>
+        <button class="btn btn-sm btn-outline" onclick="showToast('Review feature coming soon!','info')">Write Review</button>
+      </div>
+    </div>
+
+    <div class="order-card" data-status="pending">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff" class="order-img">
+      <div class="order-info">
+        <h3>Premium Sneakers</h3>
+        <p class="order-meta">Seller: SneakerHub ✔ &nbsp;|&nbsp; ₹4,499</p>
+        <p class="order-meta">Order ID: ORD2025003 &nbsp;|&nbsp; 11 May 2025</p>
+        <span class="status-badge status-pending">⏳ Pending</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;flex-shrink:0;">
+        <button class="btn btn-sm" onclick="openProduct()">View Product</button>
+        <button class="btn btn-sm btn-danger" onclick="cancelOrder(this)">Cancel</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <h2 style="font-size:28px;font-weight:800;">LocalLogic</h2>
+  <p>Your trusted local shopping experience</p>
+</footer>
+
+<div id="toast"></div>
+<script src="js/app.js"></script>
+<script src="js/data.js"></script>
+<script>
+function filterOrders(btn, status){
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.order-card').forEach(card => {
+    card.style.display = (status === 'all' || card.dataset.status === status) ? 'flex' : 'none';
+  });
+}
+
+function cancelOrder(btn){
+  if(confirm('Are you sure you want to cancel this order?')){
+    const card = btn.closest('.order-card');
+    const badge = card.querySelector('.status-badge');
+    badge.className = 'status-badge status-cancelled';
+    badge.textContent = '✕ Cancelled';
+    card.dataset.status = 'cancelled';
+    btn.remove();
+    showToast('Order cancelled successfully', 'info');
+  }
+}
+</script>
+</body>
+</html>

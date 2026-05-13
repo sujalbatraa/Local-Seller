@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics — LocalLogic</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* ---- Analytics-specific styles ---- */
+    .chart-bar-wrap {
+      display:flex;
+      align-items:flex-end;
+      gap:14px;
+      height:200px;
+      padding:0 10px;
+    }
+    .chart-col {
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:8px;
+      height:100%;
+      justify-content:flex-end;
+    }
+    .chart-bar {
+      width:100%;
+      border-radius:10px 10px 0 0;
+      background:linear-gradient(180deg, var(--accent), var(--gold));
+      min-height:6px;
+      transition:height 1s ease;
+      cursor:pointer;
+      position:relative;
+    }
+    .chart-bar:hover { filter:brightness(1.1); }
+    .chart-bar .tooltip {
+      position:absolute;
+      top:-34px;
+      left:50%;
+      transform:translateX(-50%);
+      background:var(--secondary);
+      color:white;
+      padding:4px 10px;
+      border-radius:8px;
+      font-size:12px;
+      font-weight:700;
+      white-space:nowrap;
+      opacity:0;
+      transition:0.3s;
+      pointer-events:none;
+    }
+    .chart-bar:hover .tooltip { opacity:1; }
+    .chart-label {
+      font-size:12px;
+      color:#4A7FA7;
+      font-weight:600;
+      text-align:center;
+    }
+
+    .perf-table {
+      width:100%;
+      border-collapse:collapse;
+    }
+    .perf-table th {
+      text-align:left;
+      padding:14px 18px;
+      font-size:13px;
+      font-weight:700;
+      color:var(--primary);
+      border-bottom:2px solid rgba(0,83,122,0.1);
+    }
+    .perf-table td {
+      padding:16px 18px;
+      font-size:14px;
+      color:var(--text);
+      border-bottom:1px solid rgba(0,83,122,0.07);
+    }
+    .perf-table tr:hover td { background:rgba(168,232,249,0.12); }
+    .perf-table img {
+      width:44px;
+      height:44px;
+      border-radius:12px;
+      object-fit:cover;
+    }
+    .mini-bar-wrap {
+      width:120px;
+      height:8px;
+      background:rgba(0,83,122,0.1);
+      border-radius:50px;
+      overflow:hidden;
+    }
+    .mini-bar {
+      height:100%;
+      background:linear-gradient(90deg, var(--accent), var(--gold));
+      border-radius:50px;
+    }
+    .trend-up   { color:#2E7D32; font-weight:700; font-size:13px; }
+    .trend-down { color:#C62828; font-weight:700; font-size:13px; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a class="logo" href="seller-home.html">LocalLogic</a>
+  <div class="nav-links">
+    <a href="seller-home.html">Dashboard</a>
+    <a href="upload.html">Upload</a>
+    <a href="analytics.html" style="color:var(--accent);">Analytics</a>
+    <a href="notifications.html">🔔</a>
+  </div>
+  <div class="nav-links">
+    <img src="https://ui-avatars.com/api/?name=Urban+Craft&background=F5A201&color=fff&size=50"
+         class="profile-icon" onclick="openMySellerProfile()">
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <h1>📊 Analytics Dashboard</h1>
+  <p>Track your shop performance, product views, and buyer engagement</p>
+</div>
+
+<!-- TOP STATS -->
+<section style="padding:10px 60px 40px;">
+  <div class="analytics-grid">
+    <div class="analytics-card">
+      <div style="font-size:32px;">👀</div>
+      <div class="stat-num">2,341</div>
+      <p>Profile Views</p>
+      <span class="trend-up" style="margin-top:6px;display:block;">▲ +18% this week</span>
+    </div>
+    <div class="analytics-card">
+      <div style="font-size:32px;">❤️</div>
+      <div class="stat-num">842</div>
+      <p>Total Likes</p>
+      <span class="trend-up" style="margin-top:6px;display:block;">▲ +31 today</span>
+    </div>
+    <div class="analytics-card">
+      <div style="font-size:32px;">📦</div>
+      <div class="stat-num">24</div>
+      <p>Products Listed</p>
+      <span class="trend-up" style="margin-top:6px;display:block;">▲ +2 this month</span>
+    </div>
+    <div class="analytics-card">
+      <div style="font-size:32px;">👥</div>
+      <div class="stat-num">2,412</div>
+      <p>Followers</p>
+      <span class="trend-up" style="margin-top:6px;display:block;">▲ +84 this month</span>
+    </div>
+    <div class="analytics-card">
+      <div style="font-size:32px;">🛒</div>
+      <div class="stat-num">67</div>
+      <p>Orders Received</p>
+      <span class="trend-up" style="margin-top:6px;display:block;">▲ +9 this week</span>
+    </div>
+    <div class="analytics-card">
+      <div style="font-size:32px;">💰</div>
+      <div class="stat-num">₹1.2L</div>
+      <p>Revenue (Est.)</p>
+      <span class="trend-up" style="margin-top:6px;display:block;">▲ +₹14K this month</span>
+    </div>
+  </div>
+</section>
+
+<!-- VIEWS CHART -->
+<section style="padding:0 60px 50px;">
+  <div class="checkout-box">
+    <h2 style="margin-bottom:30px;">📈 Product Views — Last 7 Days</h2>
+    <div class="chart-bar-wrap" id="viewsChart">
+      <!-- Bars injected by JS -->
+    </div>
+    <div style="text-align:center;margin-top:18px;font-size:13px;color:#4A7FA7;">
+      Total: <strong style="color:var(--primary);">7,812 views</strong> this week
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT PERFORMANCE TABLE -->
+<section style="padding:0 60px 50px;">
+  <div class="checkout-box">
+    <h2 style="margin-bottom:24px;">🏆 Product Performance</h2>
+    <div style="overflow-x:auto;">
+      <table class="perf-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Views</th>
+            <th>Likes</th>
+            <th>Reach</th>
+            <th>Trend</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div style="display:flex;align-items:center;gap:12px;">
+                <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4">
+                <span style="font-weight:600;color:var(--primary);">Handmade Lamp</span>
+              </div>
+            </td>
+            <td style="color:var(--accent);font-weight:700;">₹1,499</td>
+            <td>1,124</td>
+            <td>241</td>
+            <td>
+              <div class="mini-bar-wrap"><div class="mini-bar" style="width:72%"></div></div>
+            </td>
+            <td><span class="trend-up">▲ +12%</span></td>
+            <td><button class="btn btn-sm" onclick="goUpload()">Edit</button></td>
+          </tr>
+          <tr>
+            <td>
+              <div style="display:flex;align-items:center;gap:12px;">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff">
+                <span style="font-weight:600;color:var(--primary);">Premium Sneakers</span>
+              </div>
+            </td>
+            <td style="color:var(--accent);font-weight:700;">₹4,499</td>
+            <td>2,401</td>
+            <td>502</td>
+            <td>
+              <div class="mini-bar-wrap"><div class="mini-bar" style="width:95%"></div></div>
+            </td>
+            <td><span class="trend-up">▲ +28%</span></td>
+            <td><button class="btn btn-sm" onclick="goUpload()">Edit</button></td>
+          </tr>
+          <tr>
+            <td>
+              <div style="display:flex;align-items:center;gap:12px;">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30">
+                <span style="font-weight:600;color:var(--primary);">Smart Watch</span>
+              </div>
+            </td>
+            <td style="color:var(--accent);font-weight:700;">₹5,999</td>
+            <td>980</td>
+            <td>198</td>
+            <td>
+              <div class="mini-bar-wrap"><div class="mini-bar" style="width:55%"></div></div>
+            </td>
+            <td><span class="trend-down">▼ -4%</span></td>
+            <td><button class="btn btn-sm" onclick="goUpload()">Edit</button></td>
+          </tr>
+          <tr>
+            <td>
+              <div style="display:flex;align-items:center;gap:12px;">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e">
+                <span style="font-weight:600;color:var(--primary);">Wireless Headphones</span>
+              </div>
+            </td>
+            <td style="color:var(--accent);font-weight:700;">₹2,999</td>
+            <td>1,840</td>
+            <td>387</td>
+            <td>
+              <div class="mini-bar-wrap"><div class="mini-bar" style="width:82%"></div></div>
+            </td>
+            <td><span class="trend-up">▲ +19%</span></td>
+            <td><button class="btn btn-sm" onclick="goUpload()">Edit</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- RECENT ORDERS -->
+<section style="padding:0 60px 60px;">
+  <div class="checkout-box">
+    <h2 style="margin-bottom:24px;">🛒 Recent Orders</h2>
+    <div style="display:flex;flex-direction:column;gap:14px;">
+
+      <div style="display:flex;align-items:center;gap:18px;padding:16px;background:rgba(168,232,249,0.14);border-radius:16px;flex-wrap:wrap;gap:16px;">
+        <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4"
+             style="width:54px;height:54px;border-radius:12px;object-fit:cover;flex-shrink:0;">
+        <div style="flex:1;min-width:160px;">
+          <h4 style="color:var(--primary);font-size:15px;">Handmade Lamp</h4>
+          <p style="color:#4A7FA7;font-size:13px;">Buyer: Aryan Sharma • 11 May 2025</p>
+        </div>
+        <span style="color:var(--accent);font-weight:700;">₹1,499</span>
+        <span class="status-badge status-confirmed">✔ Confirmed</span>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:18px;padding:16px;background:rgba(168,232,249,0.14);border-radius:16px;flex-wrap:wrap;gap:16px;">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff"
+             style="width:54px;height:54px;border-radius:12px;object-fit:cover;flex-shrink:0;">
+        <div style="flex:1;min-width:160px;">
+          <h4 style="color:var(--primary);font-size:15px;">Premium Sneakers</h4>
+          <p style="color:#4A7FA7;font-size:13px;">Buyer: Priya Verma • 10 May 2025</p>
+        </div>
+        <span style="color:var(--accent);font-weight:700;">₹4,499</span>
+        <span class="status-badge status-pending">⏳ Pending</span>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:18px;padding:16px;background:rgba(168,232,249,0.14);border-radius:16px;flex-wrap:wrap;gap:16px;">
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e"
+             style="width:54px;height:54px;border-radius:12px;object-fit:cover;flex-shrink:0;">
+        <div style="flex:1;min-width:160px;">
+          <h4 style="color:var(--primary);font-size:15px;">Wireless Headphones</h4>
+          <p style="color:#4A7FA7;font-size:13px;">Buyer: Rahul Singh • 8 May 2025</p>
+        </div>
+        <span style="color:var(--accent);font-weight:700;">₹2,999</span>
+        <span class="status-badge status-delivered">✅ Delivered</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <h2 style="font-size:28px;font-weight:800;">LocalLogic</h2>
+  <p>Empowering trusted local commerce</p>
+  <div class="footer-links">
+    <a href="seller-home.html">Dashboard</a>
+    <a href="upload.html">Upload Product</a>
+    <a href="my-seller-profile.html">My Profile</a>
+  </div>
+</footer>
+
+<div id="toast"></div>
+<script src="js/app.js"></script>
+<script src="js/data.js"></script>
+<script>
+  // Render the bar chart
+  const viewData = [
+    { day:'Mon', views:980  },
+    { day:'Tue', views:1240 },
+    { day:'Wed', views:860  },
+    { day:'Thu', views:1410 },
+    { day:'Fri', views:1120 },
+    { day:'Sat', views:1560 },
+    { day:'Sun', views:642  },
+  ];
+  const maxViews = Math.max(...viewData.map(d => d.views));
+  const chartEl  = document.getElementById('viewsChart');
+
+  viewData.forEach(d => {
+    const pct = Math.round((d.views / maxViews) * 100);
+    chartEl.innerHTML += `
+      <div class="chart-col">
+        <div class="chart-bar" style="height:${pct}%">
+          <div class="tooltip">${d.views.toLocaleString()}</div>
+        </div>
+        <span class="chart-label">${d.day}</span>
+      </div>`;
+  });
+</script>
+</body>
+</html>

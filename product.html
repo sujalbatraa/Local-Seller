@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details — LocalLogic</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="logo" href="buyer-home.html">LocalLogic</a>
+  <div class="nav-links">
+    <a href="buyer-home.html">Explore</a>
+    <a href="wishlist.html">Wishlist</a>
+    <a href="orders.html">Orders</a>
+    <a href="notifications.html">🔔</a>
+  </div>
+  <div class="nav-links">
+    <img src="https://ui-avatars.com/api/?name=Aryan+Sharma&background=00537A&color=fff&size=50" class="profile-icon" onclick="openMyBuyerProfile()">
+  </div>
+</nav>
+
+<!-- PRODUCT SECTION -->
+<section class="product-page">
+  <!-- LEFT -->
+  <div class="product-left">
+    <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4" class="main-product-image" id="mainProductImage">
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4" onclick="changeImage(this)" class="active">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff" onclick="changeImage(this)">
+      <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30" onclick="changeImage(this)">
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="product-right">
+    <div class="seller-info" onclick="openSellerProfile()">
+      <img src="https://ui-avatars.com/api/?name=Urban+Craft&background=00537A&color=fff&size=50">
+      <div>
+        <h3 style="color:var(--primary);">UrbanCraft ✔</h3>
+        <p style="color:#4A7FA7;font-size:14px;">📍 2.1 km away</p>
+      </div>
+    </div>
+
+    <h1 style="margin-top:22px;font-size:44px;color:var(--primary);">Handmade Lamp</h1>
+    <h2 class="price" style="margin-top:12px;font-size:36px;">₹1,499</h2>
+
+    <p style="margin-top:22px;line-height:1.9;color:#4A7FA7;font-size:16px;">
+      Premium handmade lamp designed with modern aesthetics and warm ambient lighting. Perfect for bedrooms, studios, and minimal workspace setups. Each piece is uniquely crafted by local artisans.
+    </p>
+
+    <div style="margin-top:28px;">
+      <h3 style="color:var(--primary);">Product Features</h3>
+      <ul style="margin-top:14px;color:#4A7FA7;line-height:2.2;padding-left:20px;">
+        <li>Premium Wooden Finish</li>
+        <li>Warm Ambient Lighting (3000K)</li>
+        <li>Energy Efficient — 7W LED</li>
+        <li>Handmade Local Product</li>
+        <li>1 Year Warranty</li>
+      </ul>
+    </div>
+
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:32px;">
+      <button class="btn" onclick="toggleLike(this)">❤️ Like</button>
+      <button class="btn" onclick="toggleSave(this)">🤍 Save</button>
+      <button class="btn" onclick="buyNow()">🛒 Buy Now</button>
+    </div>
+
+    <div style="margin-top:40px;">
+      <h3 style="color:var(--primary);">Supported Payments</h3>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;">
+        <div class="payment-box">UPI</div>
+        <div class="payment-box">Paytm</div>
+        <div class="payment-box">PhonePe</div>
+        <div class="payment-box">Google Pay</div>
+        <div class="payment-box">COD</div>
+      </div>
+    </div>
+
+    <div style="margin-top:35px;padding:20px;background:rgba(168,232,249,0.2);border-radius:18px;border:1px solid rgba(0,83,122,0.12);">
+      <p style="color:var(--primary);font-size:14px;line-height:1.8;">
+        🚚 <strong>Free delivery</strong> within 5km<br>
+        🔄 <strong>Easy returns</strong> within 7 days<br>
+        ✅ <strong>Genuine product</strong> from verified seller
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED PRODUCTS -->
+<section style="padding:60px;">
+  <div class="section-title">
+    <h1>Related Products</h1>
+    <p>Similar products from nearby sellers</p>
+  </div>
+  <div class="product-grid">
+    <div class="product-card" data-id="p2">
+      <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e" class="product-image">
+      <div class="product-content">
+        <h3>Wireless Headphones</h3>
+        <p class="price">₹2,999</p>
+        <button class="btn btn-sm" onclick="openProduct()">View Product</button>
+      </div>
+    </div>
+    <div class="product-card" data-id="p4">
+      <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30" class="product-image">
+      <div class="product-content">
+        <h3>Smart Watch</h3>
+        <p class="price">₹5,999</p>
+        <button class="btn btn-sm" onclick="openProduct()">View Product</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER SUCCESS POPUP -->
+<div class="buy-popup" id="buyPopup">
+  <div class="buy-popup-content">
+    <div style="font-size:64px;margin-bottom:16px;">🎉</div>
+    <h1 style="color:var(--primary);">Order Sent!</h1>
+    <p style="margin-top:14px;color:#4A7FA7;line-height:1.8;">Your order request has been sent to the seller. You'll get a confirmation shortly.</p>
+    <div style="display:flex;gap:14px;justify-content:center;margin-top:28px;flex-wrap:wrap;">
+      <button class="btn" onclick="goOrders()">View My Orders</button>
+      <button class="btn btn-outline" onclick="closePopup()">Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <h2 style="font-size:28px;font-weight:800;">LocalLogic</h2>
+  <p>Trusted local social marketplace</p>
+</footer>
+
+<div id="toast"></div>
+<script src="js/app.js"></script>
+<script src="js/data.js"></script>
+</body>
+</html>

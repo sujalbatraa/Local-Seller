@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seller Signup — LocalLogic</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="logo" href="index.html">LocalLogic</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="index.html#marketplace">Marketplace</a>
+    <a href="index.html#about">About</a>
+  </div>
+</nav>
+
+<section class="auth-container">
+  <div class="auth-box">
+    <h1>Become a Seller 🚀</h1>
+    <p>Create your local shop and start selling to nearby buyers.</p>
+
+    <form onsubmit="return false;">
+      <input type="text" placeholder="Shop Name" required>
+      <input type="text" placeholder="Owner Name" required>
+      <input type="email" placeholder="Business Email" required>
+      <input type="tel" placeholder="Phone Number" required>
+      <input type="text" placeholder="Shop Location / City" required>
+      <select name="category" style="margin-bottom:16px;">
+        <option value="">Shop Category</option>
+        <option>Fashion &amp; Clothing</option>
+        <option>Electronics</option>
+        <option>Home &amp; Decor</option>
+        <option>Food &amp; Beverages</option>
+        <option>Handmade / Crafts</option>
+        <option>Books &amp; Stationery</option>
+        <option>Sports &amp; Fitness</option>
+        <option>Other</option>
+      </select>
+      <input type="password" placeholder="Create Password" required>
+      <input type="password" placeholder="Confirm Password" required>
+
+      <div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:20px;">
+        <input type="checkbox" style="width:18px;height:18px;margin-top:4px;flex-shrink:0;">
+        <p style="font-size:13px;color:#4A7FA7;line-height:1.6;">I confirm that my shop information and local business details are genuine and valid.</p>
+      </div>
+
+      <button type="button" class="btn" style="width:100%;" onclick="handleSellerSignup()">
+        Create Seller Account
+      </button>
+    </form>
+
+    <div class="divider">OR</div>
+    <button class="google-btn" onclick="googleLogin('seller')">
+      <span>🌐</span> Continue with Google
+    </button>
+
+    <div style="text-align:center;margin-top:28px;color:#4A7FA7;font-size:14px;">
+      Already a seller?
+      <a href="seller-login.html" style="color:var(--primary);font-weight:700;">Login</a>
+    </div>
+  </div>
+</section>
+
+<div id="toast"></div>
+<script src="js/app.js"></script>
+<script src="js/data.js"></script>
+</body>
+</html>

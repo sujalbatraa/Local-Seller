@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — LocalLogic</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <button class="back-btn" onclick="goBack()">←</button>
+    <h2>Checkout</h2>
+  </div>
+</div>
+
+<div class="checkout-section">
+
+  <!-- LEFT: Delivery + Payment -->
+  <div>
+    <!-- DELIVERY -->
+    <div class="checkout-box" style="margin-bottom:28px;">
+      <h2>📍 Delivery Address</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <input type="text" placeholder="Full Name" value="Aryan Sharma">
+        <input type="tel" placeholder="Phone Number" value="+91 98765 43210">
+      </div>
+      <input type="text" placeholder="Address Line 1" value="42 Gandhi Nagar, Bhopal">
+      <input type="text" placeholder="City" value="Bhopal">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <input type="text" placeholder="State" value="Madhya Pradesh">
+        <input type="text" placeholder="Pincode" value="462001">
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:4px;">
+        <input type="checkbox" checked style="width:18px;height:18px;margin-bottom:0;">
+        <span style="font-size:14px;color:#4A7FA7;">Seller will arrange local pickup/delivery</span>
+      </div>
+    </div>
+
+    <!-- PAYMENT -->
+    <div class="checkout-box">
+      <h2>💳 Payment Method</h2>
+      <button class="payment-method-btn" onclick="selectPayment('upi', this)">
+        <div class="pm-icon">📱</div>
+        <div>
+          <div>UPI Payment</div>
+          <div style="font-size:12px;font-weight:400;color:#4A7FA7;">Google Pay, Paytm, PhonePe</div>
+        </div>
+      </button>
+      <button class="payment-method-btn" onclick="selectPayment('card', this)">
+        <div class="pm-icon">💳</div>
+        <div>
+          <div>Debit / Credit Card</div>
+          <div style="font-size:12px;font-weight:400;color:#4A7FA7;">Visa, Mastercard, RuPay</div>
+        </div>
+      </button>
+      <button class="payment-method-btn" onclick="selectPayment('netbanking', this)">
+        <div class="pm-icon">🏦</div>
+        <div>
+          <div>Net Banking</div>
+          <div style="font-size:12px;font-weight:400;color:#4A7FA7;">All major Indian banks</div>
+        </div>
+      </button>
+      <button class="payment-method-btn" onclick="selectPayment('cod', this)">
+        <div class="pm-icon">💵</div>
+        <div>
+          <div>Cash on Delivery</div>
+          <div style="font-size:12px;font-weight:400;color:#4A7FA7;">Pay when you receive</div>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- RIGHT: Order Summary -->
+  <div>
+    <div class="checkout-box" style="position:sticky;top:90px;">
+      <h2>🧾 Order Summary</h2>
+
+      <!-- PRODUCT -->
+      <div style="display:flex;gap:16px;margin-bottom:24px;align-items:center;">
+        <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4" style="width:80px;height:80px;border-radius:14px;object-fit:cover;">
+        <div>
+          <h4 style="color:var(--primary);font-size:16px;">Handmade Lamp</h4>
+          <p style="color:#4A7FA7;font-size:13px;">by UrbanCraft • Qty: 1</p>
+          <p style="color:var(--accent);font-weight:700;margin-top:4px;">₹1,499</p>
+        </div>
+      </div>
+
+      <div class="order-summary-item">
+        <span style="color:#4A7FA7;">Subtotal</span>
+        <span style="color:var(--primary);font-weight:600;">₹1,499</span>
+      </div>
+      <div class="order-summary-item">
+        <span style="color:#4A7FA7;">Delivery</span>
+        <span style="color:var(--success);font-weight:600;">FREE</span>
+      </div>
+      <div class="order-summary-item">
+        <span style="color:#4A7FA7;">Platform Fee</span>
+        <span style="color:var(--primary);font-weight:600;">₹0</span>
+      </div>
+      <div class="order-summary-item total" style="margin-top:8px;padding-top:16px;border-top:2px solid rgba(0,83,122,0.12);">
+        <span>Total</span>
+        <span style="color:var(--accent);font-size:22px;">₹1,499</span>
+      </div>
+
+      <button class="btn" style="width:100%;margin-top:28px;padding:18px;font-size:17px;" onclick="placeOrder()">
+        Place Order →
+      </button>
+
+      <p style="text-align:center;font-size:12px;color:#4A7FA7;margin-top:16px;line-height:1.6;">
+        🔒 Secure checkout • Your info is safe
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS POPUP -->
+<div class="buy-popup" id="orderSuccessPopup">
+  <div class="buy-popup-content">
+    <div style="font-size:68px;margin-bottom:16px;">🎉</div>
+    <h1 style="color:var(--primary);">Order Placed!</h1>
+    <p style="margin-top:14px;color:#4A7FA7;line-height:1.8;">Your order has been placed successfully. The seller will confirm it shortly.</p>
+    <div style="display:flex;gap:14px;justify-content:center;margin-top:28px;flex-wrap:wrap;">
+      <button class="btn" onclick="goOrders()">Track My Order</button>
+      <button class="btn btn-outline" onclick="goBuyerHome()">Shop More</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script src="js/app.js"></script>
+<script src="js/data.js"></script>
+</body>
+</html>
